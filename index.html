@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>売上・報酬管理（モック）</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="wrap">
+      <h1>売上・報酬管理（モック）</h1>
+      <p class="sub">入力 → 明細追加 → 月次集計（local保存）</p>
+    </div>
+  </header>
+
+  <main class="wrap grid">
+    <!-- 入力 -->
+    <section class="card">
+      <h2>入力フォーム</h2>
+
+      <form id="txForm" class="form">
+        <div class="row">
+          <label>月（YYYY-MM）</label>
+          <input name="month" type="month" required />
+        </div>
+
+        <div class="row">
+          <label>顧客名</label>
+          <input name="client" placeholder="例：ABC商事" required />
+        </div>
+
+        <div class="row">
+          <label>案件名</label>
+          <input name="project" placeholder="例：Web制作" required />
+        </div>
+
+        <div class="row">
+          <label>担当者</label>
+          <input name="owner" placeholder="例：山田" required />
+        </div>
+
+        <div class="row">
+          <label>売上（円）</label>
+          <input name="revenue" type="number" min="0" step="1" placeholder="例：120000" required />
+        </div>
+
+        <div class="row">
+          <label>紹介者</label>
+          <input name="referrer" placeholder="例：佐藤（任意）" />
+        </div>
+
+        <div class="row">
+          <label>報酬率（%）</label>
+          <input name="commissionRate" type="number" min="0" max="100" step="0.1" placeholder="例：10" />
+          <small>空なら0%扱い</small>
+        </div>
+
+        <div class="actions">
+          <button type="submit">登録</button>
+          <button type="button" class="ghost" id="seedBtn">サンプル投入</button>
+          <button type="button" class="danger" id="resetBtn">全消去</button>
+        </div>
+      </form>
+
+      <div class="note">
+        <b>モック仕様：</b>データはブラウザ内に保存。GAS連携は後で差し替え可能。
+      </div>
+    </section>
+
+    <!-- 集計 -->
+    <section class="card">
+      <h2>月次サマリー</h2>
+      <div class="summary" id="summary"></div>
+      <hr class="sep" />
+      <h3>担当別</h3>
+      <div id="byOwner"></div>
+      <h3>紹介者別（報酬合計）</h3>
+      <div id="byReferrer"></div>
+    </section>
+
+    <!-- 明細 -->
+    <section class="card full">
+      <div class="topline">
+        <h2>明細一覧</h2>
+        <div class="right">
+          <label class="inline">
+            表示月：
+            <input type="month" id="filterMonth" />
+          </label>
+        </div>
+      </div>
+
+      <div class="tableWrap">
+        <table>
+          <thead>
+            <tr>
+              <th>月</th><th>顧客</th><th>案件</th><th>担当</th><th class="num">売上</th><th>紹介者</th><th class="num">報酬</th><th></th>
+            </tr>
+          </thead>
+          <tbody id="txBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">© mock demo</div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
